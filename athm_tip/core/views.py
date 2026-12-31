@@ -1,5 +1,6 @@
 import json
 
+from django.conf import settings
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
@@ -10,6 +11,7 @@ from django_athm import views as athm
 from django_athm.models import Payment, WebhookEvent
 
 
+@never_cache
 def tip_page(request):
     status = request.GET.get("status")
     if status == "cancelled":
@@ -18,6 +20,9 @@ def tip_page(request):
         messages.error(request, _("Payment session expired. Please try again."))
 
     context = {
+        "payments_enabled": bool(
+            settings.DJANGO_ATHM_PUBLIC_TOKEN and settings.DJANGO_ATHM_PRIVATE_TOKEN
+        ),
         "ATHM_CONFIG": {
             "total": 3.00,
             "subtotal": 3.00,
@@ -40,7 +45,7 @@ def tip_page(request):
             "failure_url": request.build_absolute_uri(
                 reverse("core:tip") + "?status=cancelled"
             ),
-        }
+        },
     }
     return render(request, "tip.html", context)
 
@@ -64,4 +69,12 @@ def thank_you(request):
     received = payment.webhook_events.filter(
         event_type=WebhookEvent.Type.ECOMMERCE_COMPLETED, processed=True
     ).exists()
-    return render(request, "thank_you.html", {"payment": payment, "received": received})
+    return render(
+        request,
+        "thank_you.html",
+        {
+            "payment": payment,
+            "received": received,
+            "has_breakdown": payment.fee + payment.net_amount == payment.total,
+        },
+    )

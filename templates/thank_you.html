@@ -35,7 +35,7 @@
                 <div class="stat-desc">{% trans "Amount charged" %}</div>
             </div>
 
-            {% if received %}
+            {% if has_breakdown %}
             <div class="stat">
                 <div class="stat-title">{% trans "Processing Fee" %}</div>
                 <div class="stat-value text-error text-2xl">${{ payment.fee|floatformat:2 }}</div>
@@ -118,9 +118,9 @@
                             <p class="font-medium">{% trans "Webhook received" %}</p>
                             <p class="text-sm text-base-content/60">
                                 {% if received %}
-                                {% trans "Fee and net amount received via webhook" %}
+                                {% trans "Django verified the webhook against ATH Business." %}
                                 {% else %}
-                                {% trans "Waiting for the fee and net amount" %}
+                                {% trans "This server has not received a verified webhook yet." %}
                                 {% endif %}
                             </p>
                         </div>

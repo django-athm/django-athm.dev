@@ -162,12 +162,12 @@ msgid "Webhook received"
 msgstr "Webhook recibido"
 
 #: templates/thank_you.html:169
-msgid "Fee and net amount received via webhook"
-msgstr "Comisión y cantidad neta recibidas por webhook"
+msgid "Django verified the webhook against ATH Business."
+msgstr "Django verificó el webhook con ATH Business."
 
 #: templates/thank_you.html:171
-msgid "Waiting for the fee and net amount"
-msgstr "Esperando la comisión y la cantidad neta"
+msgid "This server has not received a verified webhook yet."
+msgstr "Este servidor aún no ha recibido un webhook verificado."
 
 #: templates/thank_you.html:183
 msgid "Django signals dispatched"
@@ -350,16 +350,14 @@ msgstr ""
 "rounded\">refund_sent</code>."
 
 #: templates/tip.html:163
-msgid "One-Click Refunds"
-msgstr "Reembolsos con un Click"
+msgid "Refund confirmations"
+msgstr "Confirmación de reembolsos"
 
-#: templates/tip.html:163
-msgid ""
-"Process full or partial refunds directly from Django Admin with batch "
-"support."
-msgstr ""
-"Procesa uno o más reembolsos directamente desde Django Admin con una acción "
-"admin incluída."
+msgid "Review the payment references and amounts before you confirm a refund in Django admin."
+msgstr "Revisa las referencias y los importes antes de confirmar un reembolso en el administrador de Django."
+
+msgid "Payments are unavailable. Configure the ATH Business tokens to enable checkout."
+msgstr "Los pagos no están disponibles. Configura los tokens de ATH Business para habilitar el pago."
 
 #: templates/tip.html:164
 msgid "Webhook Events"

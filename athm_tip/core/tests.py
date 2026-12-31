@@ -1,3 +1,4 @@
+import json
 from unittest.mock import patch
 from uuid import uuid4
 
@@ -25,11 +26,24 @@ class TipReceiptTests(TransactionTestCase):
                 "data": {"ecommerceId": order, "auth_token": "test"},
             },
         )
-        with patch.object(httpx.Client, "send", return_value=reply):
-            response = self.client.post(
-                "/athm/api/initiate/",
-                {"total": "3.00", "phone_number": "7875551234"},
-                content_type="application/json",
+        with override_settings(DJANGO_ATHM_PRIVATE_TOKEN=None):
+            self.assertNotContains(self.client.get("/en/"), "data-athm-checkout")
+        html = self.client.get("/en/").content.decode()
+        checkout = html.split('data-athm-checkout="')[1].split('"')[0]
+        payload = {"checkout": checkout, "phone_number": "7875551234"}
+
+        def initiate(body):
+            return self.client.post(
+                "/athm/api/initiate/", body, content_type="application/json"
+            )
+
+        with patch.object(httpx.Client, "send", return_value=reply) as send:
+            self.assertEqual(initiate({**payload, "total": "1"}).status_code, 400)
+            response = initiate(payload)
+            self.assertEqual(initiate(payload).status_code, 409)
+            send.assert_called_once()
+            self.assertEqual(
+                json.loads(send.call_args.args[0].content)["total"], "3.00"
             )
         self.assertEqual(response.json()["ecommerce_id"], order)
         url = "/en/thank-you/?reference_number=tip"
@@ -46,11 +60,25 @@ class TipReceiptTests(TransactionTestCase):
             "email": "payer@example.org",
             "date": "2026-01-01 12:00:00.0",
         }
-        for _ in range(2):
-            response = Client().post(
-                "/athm/webhook/", event, content_type="application/json"
-            )
-            self.assertEqual(response.status_code, 200)
+        paid = httpx.Response(
+            200,
+            json={
+                "status": "success",
+                "data": {**event, "ecommerceStatus": "COMPLETED"},
+            },
+        )
+        ledger = httpx.Response(200, json=[{**event, "totalRefundedAmount": 0}])
+        with patch.object(httpx.Client, "send", side_effect=[paid, paid, ledger]):
+            self.client.get("/athm/api/status/", {"ecommerce_id": order})
+            local_receipt = self.client.get(url)
+            self.assertContains(local_receipt, "2.93")
+            self.assertContains(local_receipt, "has not received a verified webhook")
+            self.assertEqual(len(mail.outbox), 0)
+            for _ in range(2):
+                response = Client().post(
+                    "/athm/webhook/", event, content_type="application/json"
+                )
+                self.assertEqual(response.status_code, 200)
 
         receipt = self.client.get(url)
         self.assertContains(receipt, "2.93")

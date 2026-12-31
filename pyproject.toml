@@ -9,7 +9,7 @@ dependencies = [
     "dj-database-url>=3.0.1",
     "django>=6.1.4",
     "django-anymail>=15.3",
-    "django-athm==1.0.2",
+    "django-athm==2.0.0rc1",
     "django-tailwind>=4.6",
     "gunicorn>=23.0.0",
     "psycopg[binary]>=3.3.2",
@@ -26,3 +26,6 @@ dev = [
     "pre-commit>=4.4.0",
     "ruff>=0.14.5",
 ]
+
+[tool.uv.sources]
+django-athm = { url = "https://github.com/django-athm/django-athm/archive/f500611fbcf0a5aca7464a3cf66ee925661294c2.tar.gz" }

@@ -4,7 +4,7 @@
 {% block title %}Django ATHM - ATH Móvil Payment Integration for Django | Webhooks, Signals & Admin Dashboard{% endblock %}
 
 {% block meta_description %}
-<meta name="description" content="Accept ATH Móvil payments in your Django application. Django ATHM provides webhook integration, automatic transaction persistence, Django signals, admin dashboard, and one-click refunds. Python 3.11-3.15, Django 5.2.20-6.1 compatible.">
+<meta name="description" content="Accept ATH Móvil payments in your Django application. Django ATHM provides webhook integration, automatic transaction persistence, Django signals, admin dashboard, and refund confirmations. Python 3.11-3.15, Django 5.2.20-6.1 compatible.">
 {% endblock %}
 
 {% block content %}
@@ -96,12 +96,11 @@
                             </div>
                         </div>
 
-                        <!-- Payment Button (PRESERVED) -->
+                        {% if payments_enabled %}
                         <div id="athm-button-wrapper" class="flex justify-center my-4">
                             {% include 'partials/athm_button.html' %}
                         </div>
 
-                        <!-- Alert for real payment warning -->
                         <div role="alert" class="alert mt-4">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="h-6 w-6 shrink-0 stroke-current">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -111,6 +110,9 @@
                                 <div class="text-xs">{% trans "Approving this transaction will charge $3.00 to your account. Thanks for supporting the project!" %}</div>
                             </div>
                         </div>
+                        {% else %}
+                        <p role="status">{% trans "Payments are unavailable. Configure the ATH Business tokens to enable checkout." %}</p>
+                        {% endif %}
                     </div>
 
                     <!-- Right: Code Preview -->
@@ -160,7 +162,7 @@
                     {% include 'partials/_feature_card.html' with title=_("Auto-Persistence") description=_("Payments, refunds, and customers are saved to your database.") icon_path="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" %}
                     {% include 'partials/_feature_card.html' with title=_("Django Admin Ready") description=_("Read-only dashboard with search, filtering, batch refunds, and webhook management.") icon_path="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z M15 12a3 3 0 11-6 0 3 3 0 016 0z" %}
                     {% include 'partials/_feature_card.html' with title=_("Django Signals") description=_('Four signals: <code class="text-xs bg-base-200 px-1 rounded">payment_completed</code>, <code class="text-xs bg-base-200 px-1 rounded">payment_cancelled</code>, <code class="text-xs bg-base-200 px-1 rounded">payment_expired</code>, <code class="text-xs bg-base-200 px-1 rounded">refund_sent</code>.') icon_path="M13 10V3L4 14h7v7l9-11h-7z" %}
-                    {% include 'partials/_feature_card.html' with title=_("One-Click Refunds") description=_("Process full or partial refunds directly from Django Admin with batch support.") icon_path="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" %}
+                    {% include 'partials/_feature_card.html' with title=_("Refund confirmations") description=_("Review the payment references and amounts before you confirm a refund in Django admin.") icon_path="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" %}
                     {% include 'partials/_feature_card.html' with title=_("Webhook Events") description=_("Automatic webhook handling with idempotency keys. Events logged and deduplicated.") icon_path="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" %}
                     {% include 'partials/_feature_card.html' with title=_("Transaction Sync") description=_('Reconcile with ATH Móvil via <code class="text-xs bg-base-200 px-1 rounded">athm_sync</code> management command.') icon_path="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" %}
                 </div>
@@ -234,7 +236,7 @@
                             <pre data-prefix="2"><code>from django_athm.models import Client</code></pre>
                             <pre data-prefix="3"><code></code></pre>
                             <pre data-prefix="4"><code>client = Client.objects.get(phone="7871234567")</code></pre>
-                            <pre data-prefix="5" class="text-success"><code>payments = client.payment_set.all()</code></pre>
+                            <pre data-prefix="5" class="text-success"><code>payments = client.payments.all()</code></pre>
                         </div>
                     </div>
                 </div>

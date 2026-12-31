@@ -17,7 +17,8 @@ ENV PYTHONUNBUFFERED=1 \
 RUN apt-get update && apt-get install -y --no-install-recommends gettext \
     && rm -rf /var/lib/apt/lists/*
 COPY pyproject.toml uv.lock ./
-RUN uv sync --locked --no-dev --no-install-project
+RUN uv sync --locked --no-dev --no-install-project \
+    && (cd .venv/lib/python*/site-packages/django_athm && env -u DJANGO_SETTINGS_MODULE django-admin compilemessages)
 COPY . .
 COPY --from=styles /app/athm_tip/theme/static/ athm_tip/theme/static/
 RUN SECRET_KEY=build-only python manage.py compilemessages -i .venv \
