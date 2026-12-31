@@ -1,4 +1,5 @@
 import json
+from decimal import Decimal
 from unittest.mock import patch
 from uuid import uuid4
 
@@ -6,6 +7,7 @@ import httpx
 from django.core import mail
 from django.test import Client, TransactionTestCase, override_settings
 from django_athm.models import Payment
+from django_athm.services import PaymentService
 
 
 @override_settings(
@@ -91,12 +93,44 @@ class TipReceiptTests(TransactionTestCase):
         self.assertIn("no-store", receipt.headers["Cache-Control"])
         self.assertEqual(Client().get(url).status_code, 404)
         self.assertEqual(len(mail.outbox), 1)
+        self.assertNotIn(event["email"], mail.outbox[0].body)
+        self.assertIn(order, mail.outbox[0].body)
 
-        for refunded, title, balance in [
+        for amount, title, balance in [
             (1, "Partial refund", "$2.00"),
-            (3, "Payment refunded", "$0.00"),
+            (2, "Payment refunded", "$0.00"),
         ]:
-            Payment.objects.filter(pk=order).update(total_refunded_amount=refunded)
+            payment = Payment.objects.get(pk=order)
+            before = int(payment.total_refunded_amount)
+            report = httpx.Response(
+                200, json=[{**event, "totalRefundedAmount": before}]
+            )
+            result = httpx.Response(
+                200,
+                json={
+                    "status": "success",
+                    "data": {
+                        "refund": {
+                            "referenceNumber": f"refund-{amount}",
+                            "status": "COMPLETED",
+                            "refundedAmount": amount,
+                        },
+                        "originalTransaction": {
+                            **event,
+                            "totalRefundedAmount": before + amount,
+                        },
+                    },
+                },
+            )
+            with (
+                patch.object(httpx.Client, "send", side_effect=[paid, report, result]),
+                self.assertLogs("athm_tip.core.signals", level="INFO") as logs,
+            ):
+                refund = PaymentService.refund(
+                    payment, Decimal(amount), idempotency_key=str(amount)
+                )
+            self.assertIn(str(refund.pk), logs.output[0])
+            self.assertIn(f"remaining={balance}", logs.output[0])
             receipt = self.client.get(url)
             self.assertContains(receipt, title)
             self.assertContains(receipt, balance)
