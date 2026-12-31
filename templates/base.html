@@ -1,6 +1,6 @@
 {% load static tailwind_tags i18n %}
 <!DOCTYPE html>
-<html lang="{{ LANGUAGE_CODE }}">
+<html lang="{{ current_language }}">
 <head>
     <script>
         (function() {
@@ -32,14 +32,12 @@
 
     {% block extra_scripts %}{% endblock %}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
     {% block extra_css %}{% endblock %}
 
+    {% block analytics %}
     <script async src="https://analytics.kuribosoft.com/js/pa-hiEVQxxH0x5AkmCUQHQlK.js"></script>
     <script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
+    {% endblock %}
 </head>
 
 <body>

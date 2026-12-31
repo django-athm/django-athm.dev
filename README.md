@@ -7,13 +7,13 @@ For the full package documentation and feature list, see [django-athm](https://g
 ## Checkout
 
 The tip page renders the package's `athm_button` tag for a real $3 tip.
-Use test credentials for local development. The completion webhook updates the
-payment and triggers the admin notification in `athm_tip/core/signals.py`.
+[Evertec](https://github.com/evertec/ATHM-Payment-Button-API) provides no sandbox. A personal ATH Móvil account pays the ATH Business account identified by the merchant tokens. Leave both tokens blank for offline development. The test suite mocks provider requests.
+
+The verified completion webhook triggers the admin notification in `athm_tip/core/signals.py`.
 Development prints email to the console. Production sends through Amazon SES.
 
 The demo keeps the five most recent tip IDs in the browser's server-side session.
-Only that session can open its receipts. Reloading after the completion webhook
-arrives shows the fee and net amount. Contact information stays off the page.
+Only that session can open its receipts. The receipt shows the fee and net amount once they add up to the verified total. Contact information stays off the page.
 
 ## Project Structure
 
@@ -44,7 +44,7 @@ django-athm.dev/
 
 - Python 3.13+, Node.js 24, and GNU gettext
 - [uv](https://docs.astral.sh/uv/) package manager
-- ATH Movil Business account with API credentials
+- An ATH Business account with API credentials for live checkout
 
 ## Setup
 
@@ -76,12 +76,21 @@ Edit `.env` with your values:
 
 ```bash
 npm ci --ignore-scripts --prefix athm_tip/theme/static_src
+(cd .venv/lib/python*/site-packages/django_athm && env -u DJANGO_SETTINGS_MODULE ../../../../bin/django-admin compilemessages)
 uv run python manage.py compilemessages -i .venv -i node_modules
 uv run python manage.py migrate
 uv run python manage.py tailwind dev
 ```
 
 4. Visit http://127.0.0.1:8000/
+
+## Local payment check
+
+The site pins the source revision of [django-athm 2.0.0rc1](https://github.com/django-athm/django-athm/pull/296). After publication, remove the archive override and refresh the lockfile against PyPI.
+
+To make a real payment, put the receiving account's two tokens in the ignored `.env` file and restart the server. Open the local tip page and enter the payer's number. Check the business name and $3 amount in ATH Móvil before approving. Match the receipt reference and amount with ATH Business. If the result is unclear, check the merchant ledger before submitting anything else.
+
+Localhost cannot receive public webhooks. Checkout can still show the provider's authorization result. Leave the live webhook registration in place. A local receipt alone does not test webhook delivery or refunds.
 
 ## Verification
 

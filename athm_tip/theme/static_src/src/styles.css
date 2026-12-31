@@ -2,16 +2,44 @@
 @plugin "daisyui" {
   themes: bumblebee --default, coffee --prefersdark;
 }
+@source "../../../../templates";
 
-@theme {
-  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+@font-face {
+  font-family: "DM Sans";
+  src: url("../../fonts/dm-sans-latin.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
 }
 
-/**
-  * A catch-all path to Django template files, JavaScript, and Python files
-  * that contain Tailwind CSS classes and will be scanned by Tailwind to generate the final CSS file.
-  *
-  * If your final CSS file is not being updated after code changes, you may want to broaden or narrow
-  * the scope of this path.
-  */
-@source "../../../../**/*.{html,py,js}";
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+#athm-button-wrapper :is(.athm-container, .athm-reference) {
+  font-family: inherit;
+}
+
+#athm-button-wrapper .athm-reference {
+  overflow-wrap: anywhere;
+}
+
+.receipt-details {
+  @apply grid gap-x-6 gap-y-1 sm:grid-cols-[auto_1fr] sm:gap-y-4;
+}
+
+.receipt-details dt {
+  @apply text-base-content/75 not-first:mt-3 sm:not-first:mt-0;
+}
+
+.receipt-details dd {
+  @apply min-w-0 font-medium wrap-anywhere sm:text-right;
+}
+
+.receipt-details .select-all {
+  @apply break-all text-balance;
+}
+
+p a.text-accent {
+  color: inherit;
+  text-decoration: underline;
+}

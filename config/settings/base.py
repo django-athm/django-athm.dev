@@ -138,3 +138,10 @@ DJANGO_ATHM_PRIVATE_TOKEN = os.getenv("ATHM_PRIVATE_TOKEN")
 # Email configuration
 ADMINS = [("Demo Admin", os.getenv("ADMIN_EMAIL", "admin@localhost"))]
 MAILERS = {"default": {"BACKEND": "django.core.mail.backends.console.EmailBackend"}}
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "loggers": {"athm_tip.core.signals": {"handlers": ["console"], "level": "INFO"}},
+}

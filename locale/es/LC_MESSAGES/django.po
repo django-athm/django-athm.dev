@@ -107,11 +107,11 @@ msgstr "Referencia"
 
 #: templates/thank_you.html:88
 msgid "Ecommerce ID"
-msgstr "ID de Comercio"
+msgstr "ID de comercio"
 
 #: templates/thank_you.html:93
 msgid "Daily ID"
-msgstr "ID Diario"
+msgstr "ID diario"
 
 #: templates/thank_you.html:98
 msgid "Date"
@@ -162,12 +162,12 @@ msgid "Webhook received"
 msgstr "Webhook recibido"
 
 #: templates/thank_you.html:169
-msgid "Fee and net amount received via webhook"
-msgstr "Comisión y cantidad neta recibidas por webhook"
+msgid "Django verified the webhook against ATH Business."
+msgstr "Django verificó el webhook con ATH Business."
 
 #: templates/thank_you.html:171
-msgid "Waiting for the fee and net amount"
-msgstr "Esperando la comisión y la cantidad neta"
+msgid "This server has not received a verified webhook yet."
+msgstr "Este servidor aún no ha recibido un webhook verificado."
 
 #: templates/thank_you.html:183
 msgid "Django signals dispatched"
@@ -350,16 +350,14 @@ msgstr ""
 "rounded\">refund_sent</code>."
 
 #: templates/tip.html:163
-msgid "One-Click Refunds"
-msgstr "Reembolsos con un Click"
+msgid "Refund confirmations"
+msgstr "Confirmación de reembolsos"
 
-#: templates/tip.html:163
-msgid ""
-"Process full or partial refunds directly from Django Admin with batch "
-"support."
-msgstr ""
-"Procesa uno o más reembolsos directamente desde Django Admin con una acción "
-"admin incluída."
+msgid "Review the payment references and amounts before you confirm a refund in Django admin."
+msgstr "Revisa las referencias y los importes antes de confirmar un reembolso en el administrador de Django."
+
+msgid "Payments are unavailable. Configure the ATH Business tokens to enable checkout."
+msgstr "Los pagos no están disponibles. Configura los tokens de ATH Business para habilitar el pago."
 
 #: templates/tip.html:164
 msgid "Webhook Events"
@@ -474,3 +472,63 @@ msgstr "Ver el código fuente de esta página"
 #~ msgstr ""
 #~ "Registros de clientes enlazados por número de teléfono. Se actualizan con "
 #~ "cada transacción."
+
+msgid "Payment receipt"
+msgstr "Recibo de pago"
+
+msgid "Payment complete"
+msgstr "Pago completado"
+
+msgid "Total paid"
+msgstr "Total pagado"
+
+msgid "Processing fee"
+msgstr "Comisión"
+
+msgid "Net amount"
+msgstr "Importe neto"
+
+msgid "Transaction details"
+msgstr "Detalles de la transacción"
+
+msgid "Webhook and signals"
+msgstr "Webhook y señales"
+
+msgid "Verified"
+msgstr "Verificado"
+
+msgid "Local checkout"
+msgstr "Pago local"
+
+msgid "Awaiting webhook"
+msgstr "En espera del webhook"
+
+msgid "Django verified the webhook with ATH Business and sent the payment_completed signal."
+msgstr "Django verificó el webhook con ATH Business y envió la señal payment_completed."
+
+msgid "ATH Móvil confirmed the payment directly. Evertec cannot deliver webhooks to localhost, so the payment_completed signal has not fired here."
+msgstr "ATH Móvil confirmó el pago directamente. Evertec no puede enviar webhooks a localhost, por lo que Django no ha emitido la señal payment_completed en este servidor."
+
+msgid "ATH Móvil confirmed the payment. This server has not received a verified webhook yet."
+msgstr "ATH Móvil confirmó el pago. Este servidor aún no ha recibido un webhook verificado."
+
+msgid "Back to demo"
+msgstr "Volver a la demo"
+
+msgid "Dark mode"
+msgstr "Modo oscuro"
+
+msgid "Payment refunded"
+msgstr "Pago reembolsado"
+
+msgid "Partial refund"
+msgstr "Reembolso parcial"
+
+msgid "Refunded"
+msgstr "Reembolso"
+
+msgid "Remaining charge"
+msgstr "Cargo restante"
+
+msgid "Original charge"
+msgstr "Cargo original"

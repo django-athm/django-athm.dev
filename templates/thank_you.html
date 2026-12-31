@@ -1,173 +1,115 @@
 {% extends "base.html" %}
-{% load static i18n %}
+{% load i18n %}
 
-{% block title %}{% trans "Payment Confirmed" %} - Django ATHM{% endblock %}
-
+{% block title %}{% trans "Payment receipt" %} | django-athm{% endblock %}
 {% block meta_robots %}
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
 {% endblock %}
-
-{% block meta_description %}
-<meta name="description" content="Payment confirmation page for Django ATHM demo transaction.">
-{% endblock %}
+{% block meta_description %}{% endblock %}
+{% block analytics %}{% endblock %}
 
 {% block content %}
-<div class="min-h-screen bg-base-200 py-8 px-4 sm:py-12 sm:px-6 lg:py-16">
-    <div class="max-w-2xl mx-auto space-y-6">
-
-        <!-- Success Alert -->
-        <div role="alert" class="alert alert-success">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-            </svg>
-            <div>
-                <h3 class="font-bold">{% trans "Payment Completed" %}</h3>
-                <p class="text-sm">{% trans "Your payment was approved by ATH Movil." %}</p>
-            </div>
-            <div class="badge badge-success badge-outline">{{ payment.status }}</div>
-        </div>
-
-        <!-- Amount Stats -->
-        <div class="stats stats-vertical sm:stats-horizontal shadow w-full bg-base-100">
-            <div class="stat">
-                <div class="stat-title">{% trans "Total Paid" %}</div>
-                <div class="stat-value text-primary">${{ payment.total|floatformat:2 }}</div>
-                <div class="stat-desc">{% trans "Amount charged" %}</div>
-            </div>
-
-            {% if received %}
-            <div class="stat">
-                <div class="stat-title">{% trans "Processing Fee" %}</div>
-                <div class="stat-value text-error text-2xl">${{ payment.fee|floatformat:2 }}</div>
-                <div class="stat-desc">{% trans "ATH Movil fee" %}</div>
-            </div>
-
-            <div class="stat">
-                <div class="stat-title">{% trans "Net Amount" %}</div>
-                <div class="stat-value text-success text-2xl">${{ payment.net_amount|floatformat:2 }}</div>
-                <div class="stat-desc">{% trans "After fees" %}</div>
-            </div>
-            {% endif %}
-        </div>
-
-        <!-- Transaction Details Card -->
-        <div class="card bg-base-100 shadow-xl">
-            <div class="card-body">
-                <h2 class="card-title text-lg">{% trans "Transaction Details" %}</h2>
-                <div class="divider my-2"></div>
-
-                <div class="overflow-x-auto">
-                    <table class="table table-sm">
-                        <tbody>
-                            <tr>
-                                <td class="font-medium text-base-content/60 w-1/3">{% trans "Reference" %}</td>
-                                <td class="font-mono text-sm">{{ payment.reference_number|default:"-" }}</td>
-                            </tr>
-                            <tr>
-                                <td class="font-medium text-base-content/60">{% trans "Ecommerce ID" %}</td>
-                                <td class="font-mono text-xs break-all">{{ payment.ecommerce_id }}</td>
-                            </tr>
-                            {% if payment.daily_transaction_id %}
-                            <tr>
-                                <td class="font-medium text-base-content/60">{% trans "Daily ID" %}</td>
-                                <td class="font-mono text-sm">{{ payment.daily_transaction_id }}</td>
-                            </tr>
-                            {% endif %}
-                            <tr>
-                                <td class="font-medium text-base-content/60">{% trans "Date" %}</td>
-                                <td>{{ payment.transaction_date|default:payment.created_at|date:"M j, Y" }} {% trans "at" %} {{ payment.transaction_date|default:payment.created_at|time:"g:i A" }}</td>
-                            </tr>
-                            {% if payment.subtotal != payment.total %}
-                            <tr>
-                                <td class="font-medium text-base-content/60">{% trans "Subtotal" %}</td>
-                                <td>${{ payment.subtotal|floatformat:2 }}</td>
-                            </tr>
-                            <tr>
-                                <td class="font-medium text-base-content/60">{% trans "Tax" %}</td>
-                                <td>${{ payment.tax|floatformat:2 }}</td>
-                            </tr>
-                            {% endif %}
-                        </tbody>
-                    </table>
-                </div>
-
-            </div>
-        </div>
-
-        <!-- What django-athm Did -->
-        <div class="card bg-base-100 shadow-xl">
-            <div class="card-body">
-                <h2 class="card-title text-lg">{% trans "What django-athm Did" %}</h2>
-                <div class="divider my-2"></div>
-
-                <ul class="space-y-3">
-                    <li class="flex items-start gap-3">
-                        <div class="badge badge-success badge-sm mt-0.5">OK</div>
+<main class="min-h-[calc(100dvh-4rem)] bg-base-200 px-4 py-6 sm:py-12">
+    <div class="mx-auto max-w-2xl">
+        <article class="card card-border border-base-300 bg-base-100 shadow-sm">
+            <div class="card-body gap-6 p-5 text-base tabular-nums sm:p-8">
+                <header class="flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <svg class="size-11 rounded-full bg-success p-2 text-success-content" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12l4 4L19 6"/>
+                        </svg>
                         <div>
-                            <p class="font-medium">{% trans "Payment initiated" %}</p>
-                            <p class="text-sm text-base-content/60">{% trans "Payment record created when you clicked the ATH Movil button" %}</p>
-                        </div>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        {% if received %}
-                        <div class="badge badge-success badge-sm mt-0.5">OK</div>
-                        {% else %}
-                        <div class="badge badge-warning badge-sm mt-0.5">...</div>
-                        {% endif %}
-                        <div>
-                            <p class="font-medium">{% trans "Webhook received" %}</p>
-                            <p class="text-sm text-base-content/60">
-                                {% if received %}
-                                {% trans "Fee and net amount received via webhook" %}
+                            <h1 class="text-xl font-bold tracking-tight sm:text-2xl">
+                                {% if payment.total_refunded_amount == payment.total %}
+                                    {% trans "Payment refunded" %}
+                                {% elif payment.total_refunded_amount %}
+                                    {% trans "Partial refund" %}
                                 {% else %}
-                                {% trans "Waiting for the fee and net amount" %}
+                                    {% trans "Payment complete" %}
                                 {% endif %}
-                            </p>
+                            </h1>
+                            <p class="text-base-content/80">ATH Móvil</p>
                         </div>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        {% if received %}
-                        <div class="badge badge-success badge-sm mt-0.5">OK</div>
-                        {% else %}
-                        <div class="badge badge-ghost badge-sm mt-0.5">--</div>
+                    </div>
+                    <div class="flex w-full items-baseline justify-between gap-2 sm:w-auto sm:flex-col-reverse sm:items-end sm:gap-0">
+                        <span class="text-base-content/80">
+                            {% if payment.total_refunded_amount %}{% trans "Original charge" %}{% else %}{% trans "Total paid" %}{% endif %}
+                        </span>
+                        <strong class="text-3xl tracking-tight">${{ payment.total|floatformat:2 }}</strong>
+                    </div>
+                </header>
+
+                {% if payment.total_refunded_amount or has_breakdown %}
+                <dl class="grid grid-cols-[1fr_auto] gap-y-2 rounded-box bg-base-200 px-4 py-3 [&>dd]:text-right [&>dd]:font-medium">
+                    {% if payment.total_refunded_amount %}
+                    <dt>{% trans "Refunded" %}</dt>
+                    <dd>${{ payment.total_refunded_amount|floatformat:2 }}</dd>
+                    <dt>{% trans "Remaining charge" %}</dt>
+                    <dd>${{ remaining_charge|floatformat:2 }}</dd>
+                    {% else %}
+                    <dt>{% trans "Processing fee" %}</dt>
+                    <dd>${{ payment.fee|floatformat:2 }}</dd>
+                    <dt>{% trans "Net amount" %}</dt>
+                    <dd>${{ payment.net_amount|floatformat:2 }}</dd>
+                    {% endif %}
+                </dl>
+                {% endif %}
+
+                <section class="border-t border-dashed border-base-content/25 pt-6">
+                    <h2 class="mb-4 text-lg font-bold">{% trans "Transaction details" %}</h2>
+                    <dl class="receipt-details">
+                        <dt>{% trans "Reference" %}</dt>
+                        <dd class="select-all">{{ payment.reference_number }}</dd>
+                        <dt>{% trans "Ecommerce ID" %}</dt>
+                        <dd class="select-all">{{ payment.ecommerce_id }}</dd>
+                        {% if payment.daily_transaction_id %}
+                        <dt>{% trans "Daily ID" %}</dt>
+                        <dd>{{ payment.daily_transaction_id }}</dd>
                         {% endif %}
-                        <div>
-                            <p class="font-medium">{% trans "Django signals dispatched" %}</p>
-                            <p class="text-sm text-base-content/60">
-                                {% if received %}
-                                <code class="text-xs bg-base-200 px-1 rounded">payment_completed</code>
-                                {% trans "signal sent for custom handlers" %}
-                                {% else %}
-                                {% trans "Signals fire after webhook processes" %}
-                                {% endif %}
-                            </p>
-                        </div>
-                    </li>
-                </ul>
+                        <dt>{% trans "Date" %}</dt>
+                        {% with date=payment.transaction_date|default:payment.created_at %}
+                        <dd><time datetime="{{ date|date:'c' }}">{{ date|date:"M j, Y" }} {% trans "at" %} {{ date|time:"g:i A" }}</time></dd>
+                        {% endwith %}
+                        {% if payment.subtotal != payment.total %}
+                        <dt>{% trans "Subtotal" %}</dt>
+                        <dd>${{ payment.subtotal|floatformat:2 }}</dd>
+                        <dt>{% trans "Tax" %}</dt>
+                        <dd>${{ payment.tax|floatformat:2 }}</dd>
+                        {% endif %}
+                    </dl>
+                </section>
+
+                <details class="collapse collapse-arrow rounded-none border-t border-base-300 print:hidden">
+                    <summary class="collapse-title flex flex-wrap items-center justify-between gap-2 ps-0 pb-0 font-semibold">
+                        {% trans "Webhook and signals" %}
+                        {% if received %}
+                        <span class="badge badge-success">{% trans "Verified" %}</span>
+                        {% elif local_checkout %}
+                        <span class="badge badge-ghost">{% trans "Local checkout" %}</span>
+                        {% else %}
+                        <span class="badge badge-ghost">{% trans "Awaiting webhook" %}</span>
+                        {% endif %}
+                    </summary>
+                    <div class="collapse-content px-0 pt-3 text-base text-base-content/80">
+                        {% if received %}
+                        {% trans "Django verified the webhook with ATH Business and sent the payment_completed signal." %}
+                        {% elif local_checkout %}
+                        {% trans "ATH Móvil confirmed the payment directly. Evertec cannot deliver webhooks to localhost, so the payment_completed signal has not fired here." %}
+                        {% else %}
+                        {% trans "ATH Móvil confirmed the payment. This server has not received a verified webhook yet." %}
+                        {% endif %}
+                    </div>
+                </details>
             </div>
-        </div>
-
-        <!-- Actions -->
-        <div class="flex flex-col sm:flex-row gap-3">
-            <a href="{% url 'core:tip' %}" class="btn btn-primary flex-1">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
-                </svg>
-                {% trans "Back to Demo" %}
+        </article>
+        <nav class="mt-5 flex flex-col gap-2 min-[380px]:flex-row min-[380px]:items-center min-[380px]:justify-between print:hidden">
+            <a href="{% url 'core:tip' %}" class="btn btn-primary">
+                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+                {% trans "Back to demo" %}
             </a>
-            <a href="https://django-athm.readthedocs.io" target="_blank" class="btn btn-outline flex-1">
-                {% trans "Documentation" %}
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-                </svg>
-            </a>
-        </div>
-
-        <!-- Branding -->
-        <p class="text-center text-sm text-base-content/40">
-            {% trans "Powered by" %} <a href="https://django-athm.readthedocs.io" class="link link-hover">django-athm</a>
-        </p>
-
+            <a href="https://django-athm.readthedocs.io" class="btn btn-ghost">{% trans "Documentation" %}</a>
+        </nav>
     </div>
-</div>
+</main>
 {% endblock %}
