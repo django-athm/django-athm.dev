@@ -15,27 +15,6 @@
 <div class="min-h-screen bg-base-200 py-8 px-4 sm:py-12 sm:px-6 lg:py-16">
     <div class="max-w-2xl mx-auto space-y-6">
 
-        {% if not payment %}
-        <!-- Error State -->
-        <div role="alert" class="alert alert-warning">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-            </svg>
-            <div>
-                <h3 class="font-bold">{% trans "Payment Not Found" %}</h3>
-                <p class="text-sm">{% trans "The payment reference is missing or invalid." %}</p>
-            </div>
-        </div>
-        <div class="card bg-base-100 shadow-xl">
-            <div class="card-body items-center text-center">
-                <p class="text-base-content/60 mb-4">{% trans "If you just completed a payment, please wait a moment and refresh the page." %}</p>
-                <a href="{% url 'core:tip' %}" class="btn btn-primary">{% trans "Return to Demo" %}</a>
-            </div>
-        </div>
-
-        {% else %}
-        <!-- Success State -->
-
         <!-- Success Alert -->
         <div role="alert" class="alert alert-success">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
@@ -56,7 +35,7 @@
                 <div class="stat-desc">{% trans "Amount charged" %}</div>
             </div>
 
-            {% if webhook_events %}
+            {% if received %}
             <div class="stat">
                 <div class="stat-title">{% trans "Processing Fee" %}</div>
                 <div class="stat-value text-error text-2xl">${{ payment.fee|floatformat:2 }}</div>
@@ -112,33 +91,6 @@
                     </table>
                 </div>
 
-                {% if payment.customer_name or payment.customer_email or payment.customer_phone %}
-                <div class="divider my-2">{% trans "Customer" %}</div>
-                <div class="overflow-x-auto">
-                    <table class="table table-sm">
-                        <tbody>
-                            {% if payment.customer_name %}
-                            <tr>
-                                <td class="font-medium text-base-content/60 w-1/3">{% trans "Name" %}</td>
-                                <td>{{ payment.customer_name }}</td>
-                            </tr>
-                            {% endif %}
-                            {% if payment.customer_email %}
-                            <tr>
-                                <td class="font-medium text-base-content/60">{% trans "Email" %}</td>
-                                <td class="break-all">{{ payment.customer_email }}</td>
-                            </tr>
-                            {% endif %}
-                            {% if payment.customer_phone %}
-                            <tr>
-                                <td class="font-medium text-base-content/60">{% trans "Phone" %}</td>
-                                <td>{{ payment.customer_phone }}</td>
-                            </tr>
-                            {% endif %}
-                        </tbody>
-                    </table>
-                </div>
-                {% endif %}
             </div>
         </div>
 
@@ -157,7 +109,7 @@
                         </div>
                     </li>
                     <li class="flex items-start gap-3">
-                        {% if webhook_events %}
+                        {% if received %}
                         <div class="badge badge-success badge-sm mt-0.5">OK</div>
                         {% else %}
                         <div class="badge badge-warning badge-sm mt-0.5">...</div>
@@ -165,16 +117,16 @@
                         <div>
                             <p class="font-medium">{% trans "Webhook received" %}</p>
                             <p class="text-sm text-base-content/60">
-                                {% if webhook_events %}
-                                {% trans "Fee, net amount, and customer data enriched via webhook" %}
+                                {% if received %}
+                                {% trans "Fee and net amount received via webhook" %}
                                 {% else %}
-                                {% trans "Waiting for webhook (fee and customer data will appear)" %}
+                                {% trans "Waiting for the fee and net amount" %}
                                 {% endif %}
                             </p>
                         </div>
                     </li>
                     <li class="flex items-start gap-3">
-                        {% if webhook_events %}
+                        {% if received %}
                         <div class="badge badge-success badge-sm mt-0.5">OK</div>
                         {% else %}
                         <div class="badge badge-ghost badge-sm mt-0.5">--</div>
@@ -182,7 +134,7 @@
                         <div>
                             <p class="font-medium">{% trans "Django signals dispatched" %}</p>
                             <p class="text-sm text-base-content/60">
-                                {% if webhook_events %}
+                                {% if received %}
                                 <code class="text-xs bg-base-200 px-1 rounded">payment_completed</code>
                                 {% trans "signal sent for custom handlers" %}
                                 {% else %}
@@ -215,7 +167,6 @@
         <p class="text-center text-sm text-base-content/40">
             {% trans "Powered by" %} <a href="https://django-athm.readthedocs.io" class="link link-hover">django-athm</a>
         </p>
-        {% endif %}
 
     </div>
 </div>

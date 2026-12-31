@@ -162,12 +162,12 @@ msgid "Webhook received"
 msgstr "Webhook recibido"
 
 #: templates/thank_you.html:169
-msgid "Fee, net amount, and customer data enriched via webhook"
-msgstr "Comisión, cantidad neta y datos del cliente recibidos via webhook"
+msgid "Fee and net amount received via webhook"
+msgstr "Comisión y cantidad neta recibidas por webhook"
 
 #: templates/thank_you.html:171
-msgid "Waiting for webhook (fee and customer data will appear)"
-msgstr "Esperando webhook (comisión y datos del cliente aparecerán)"
+msgid "Waiting for the fee and net amount"
+msgstr "Esperando la comisión y la cantidad neta"
 
 #: templates/thank_you.html:183
 msgid "Django signals dispatched"
@@ -242,12 +242,12 @@ msgid "View on GitHub"
 msgstr "Ver en GitHub"
 
 #: templates/tip.html:54
-msgid "Python 3.10 - 3.14"
-msgstr "Python 3.10 - 3.14"
+msgid "Python 3.11 - 3.15"
+msgstr "Python 3.11 - 3.15"
 
 #: templates/tip.html:58
-msgid "Django 5.1 - 6.0"
-msgstr "Django 5.1 - 6.0"
+msgid "Django 5.2.20 - 6.1"
+msgstr "Django 5.2.20 - 6.1"
 
 #: templates/tip.html:62
 msgid "Latest ATH Móvil API"
@@ -315,8 +315,7 @@ msgstr "Persistencia Automática"
 
 #: templates/tip.html:160
 msgid ""
-"Transactions, items, and customers automatically saved to your database on "
-"callback."
+"Payments, refunds, and customers are saved to your database."
 msgstr ""
 "Pagos, reembolsos y clientes se guardan automáticamente en tu base de datos."
 

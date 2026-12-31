@@ -71,12 +71,9 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 DATABASES = {
     "default": dj_database_url.config(
-        default=f"sqlite:///{os.path.join(BASE_DIR, 'db.sqlite3')}", conn_max_age=600
+        default=f"sqlite:///{os.path.join(BASE_DIR, 'db.sqlite3')}", conn_max_age=60
     )
 }
-
-DATABASES["default"]["ATOMIC_REQUESTS"] = True
-DATABASES["default"]["CONN_MAX_AGE"] = 60
 
 
 AUTH_PASSWORD_VALIDATORS = [
@@ -140,4 +137,4 @@ DJANGO_ATHM_PRIVATE_TOKEN = os.getenv("ATHM_PRIVATE_TOKEN")
 
 # Email configuration
 ADMINS = [("Demo Admin", os.getenv("ADMIN_EMAIL", "admin@localhost"))]
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+MAILERS = {"default": {"BACKEND": "django.core.mail.backends.console.EmailBackend"}}

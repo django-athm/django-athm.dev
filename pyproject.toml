@@ -5,11 +5,12 @@ description = "Example site demonstrating django-athm usage"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "boto3",
     "dj-database-url>=3.0.1",
-    "django>=5.2.8",
-    "django-anymail[amazon-ses]>=13.1",
+    "django>=6.1.4",
+    "django-anymail>=15.3",
     "django-athm==1.0.2",
-    "django-tailwind[cookiecutter,honcho,reload]>=4.4.1",
+    "django-tailwind>=4.6",
     "gunicorn>=23.0.0",
     "psycopg[binary]>=3.3.2",
     "python-dotenv>=1.2.1",
@@ -19,6 +20,8 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "httpx",
+    "django-tailwind[honcho,reload]",
     "commitizen>=4.10.0",
     "pre-commit>=4.4.0",
     "ruff>=0.14.5",

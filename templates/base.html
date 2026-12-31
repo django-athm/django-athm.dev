@@ -55,34 +55,28 @@
 
     <script>
         (function() {
-            function syncATHMTheme(theme) {
-                const athmTheme = theme === 'coffee' ? 'btn-dark' : 'btn';
-                document.querySelectorAll('.athm-button').forEach(function(btn) {
-                    btn.classList.remove('athm-btn', 'athm-btn-dark', 'athm-btn-light');
-                    btn.classList.add('athm-' + athmTheme);
+            const toggle = document.querySelector('.theme-controller');
+            if (!toggle) return;
+
+            function syncTheme() {
+                const dark = toggle.checked;
+                document.documentElement.dataset.theme = dark ? 'coffee' : 'bumblebee';
+                document.querySelectorAll('.athm-container').forEach(container => {
+                    container.classList.toggle('athm-theme-btn-dark', dark);
+                    container.classList.toggle('athm-theme-btn', !dark);
+                    container.querySelectorAll('.athm-button').forEach(button => {
+                        button.classList.toggle('athm-btn-dark', dark);
+                        button.classList.toggle('athm-btn', !dark);
+                    });
                 });
             }
 
-            const themeController = document.querySelector('.theme-controller');
-            if (themeController) {
-                const savedTheme = localStorage.getItem('theme');
-                if (savedTheme === 'coffee') {
-                    themeController.checked = true;
-                }
-
-                themeController.addEventListener('change', function() {
-                    const theme = this.checked ? 'coffee' : 'bumblebee';
-                    localStorage.setItem('theme', theme);
-                    document.documentElement.setAttribute('data-theme', theme);
-                    syncATHMTheme(theme);
-                });
-            }
-
-            // Sync ATHM theme on initial load (after buttons render)
-            const savedTheme = localStorage.getItem('theme') || 'bumblebee';
-            if (savedTheme === 'coffee') {
-                syncATHMTheme(savedTheme);
-            }
+            toggle.checked = document.documentElement.dataset.theme === 'coffee';
+            syncTheme();
+            toggle.addEventListener('change', () => {
+                syncTheme();
+                localStorage.setItem('theme', document.documentElement.dataset.theme);
+            });
         })();
     </script>
 

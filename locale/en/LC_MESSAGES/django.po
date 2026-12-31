@@ -162,11 +162,11 @@ msgid "Webhook received"
 msgstr ""
 
 #: templates/thank_you.html:169
-msgid "Fee, net amount, and customer data enriched via webhook"
+msgid "Fee and net amount received via webhook"
 msgstr ""
 
 #: templates/thank_you.html:171
-msgid "Waiting for webhook (fee and customer data will appear)"
+msgid "Waiting for the fee and net amount"
 msgstr ""
 
 #: templates/thank_you.html:183
@@ -232,11 +232,11 @@ msgid "View on GitHub"
 msgstr ""
 
 #: templates/tip.html:54
-msgid "Python 3.10 - 3.14"
+msgid "Python 3.11 - 3.15"
 msgstr ""
 
 #: templates/tip.html:58
-msgid "Django 5.1 - 6.0"
+msgid "Django 5.2.20 - 6.1"
 msgstr ""
 
 #: templates/tip.html:62
@@ -299,8 +299,7 @@ msgstr ""
 
 #: templates/tip.html:160
 msgid ""
-"Transactions, items, and customers automatically saved to your database on "
-"callback."
+"Payments, refunds, and customers are saved to your database."
 msgstr ""
 
 #: templates/tip.html:161

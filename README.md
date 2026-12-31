@@ -4,35 +4,21 @@ Example Django web app demonstrating [django-athm](https://github.com/django-ath
 
 For the full package documentation and feature list, see [django-athm](https://github.com/django-athm/django-athm).
 
-## Feature Highlight
+## Checkout
 
-This demo showcases key features from django-athm. Here's where to find them:
+The tip page renders the package's `athm_button` tag for a real $3 tip.
+Use test credentials for local development. The completion webhook updates the
+payment and triggers the admin notification in `athm_tip/core/signals.py`.
+Development prints email to the console. Production sends through Amazon SES.
 
-### 1. Django Signals - `athm_tip/core/signals.py`
-Comprehensive signal handlers demonstrating production patterns:
-- **Rich logging**: All 4 signals (`payment_completed`, `payment_cancelled`, `payment_expired`, `refund_sent`) log sanitized payment data showing available fields
-- **Admin notifications**: Emails sent to ADMINS on payment completion (console in dev, SES in prod)
-- **PII safety**: Customer data sanitized in logs, full details only in admin emails
-- **Duration tracking**: Cancelled/expired payments log time elapsed
-- **Webhook data**: Completed payments show fees and net amounts from ATH Movil webhooks
-
-### 2. Template Tag Integration - `templates/partials/athm_button.html`
-Quick-start payment button using the bundled `{% athm_button %}` template tag with zero-dependency JavaScript.
-
-### 3. Payment Success Flow - `athm_tip/core/views.py`
-- **tip_page** (line 10): Configures payment with items, success/failure URLs, and metadata
-- **thank_you** (line 51): Displays webhook-enriched payment data (fees, net amounts, customer info)
-
-### 4. Webhook Event Display - `templates/thank_you.html:136-182`
-Shows webhook events with idempotency tracking, demonstrating automatic deduplication and event history.
-
-### 5. Webhook-Enriched Data - `templates/thank_you.html:93-108`
-Displays transaction fees and net amounts that come from ATH Movil webhooks, not available in the initial payment response.
+The demo keeps the five most recent tip IDs in the browser's server-side session.
+Only that session can open its receipts. Reloading after the completion webhook
+arrives shows the fee and net amount. Contact information stays off the page.
 
 ## Project Structure
 
 ```
-demo/
+django-athm.dev/
 ├── athm_tip/
 │   ├── core/
 │   │   ├── signals.py     # Signal handlers for payment events
@@ -50,13 +36,13 @@ demo/
 ```
 
 **Stack:**
-- [Django](https://djangoproject.com) 5.2
+- [Django](https://djangoproject.com) 6.1
 - [django-tailwind](https://django-tailwind.readthedocs.io) with [DaisyUI](https://daisyui.com) components
 - [django-athm](https://github.com/django-athm/django-athm) for ATH Movil payments
 
 ## Prerequisites
 
-- Python 3.13+
+- Python 3.13+, Node.js 24, and GNU gettext
 - [uv](https://docs.astral.sh/uv/) package manager
 - ATH Movil Business account with API credentials
 
@@ -65,9 +51,9 @@ demo/
 1. Clone and install dependencies:
 
 ```bash
-git clone https://github.com/django-athm/demo.git
-cd demo
-uv sync
+git clone https://github.com/django-athm/django-athm.dev.git
+cd django-athm.dev
+uv sync --locked
 ```
 
 2. Configure environment variables:
@@ -89,8 +75,22 @@ Edit `.env` with your values:
 3. Run migrations and start the server:
 
 ```bash
+npm ci --ignore-scripts --prefix athm_tip/theme/static_src
+uv run python manage.py compilemessages -i .venv -i node_modules
 uv run python manage.py migrate
 uv run python manage.py tailwind dev
 ```
 
 4. Visit http://127.0.0.1:8000/
+
+## Verification
+
+```bash
+uv audit --locked
+npm audit --prefix athm_tip/theme/static_src
+uv run --locked python manage.py test athm_tip.core --settings=config.settings.base
+```
+
+The container runs as an unprivileged user. Configure `DATABASE_URL` for
+PostgreSQL, provide `SECRET_KEY` at runtime, and run migrations before serving
+traffic. Set `AUTO_MIGRATE=True` to run them at startup.

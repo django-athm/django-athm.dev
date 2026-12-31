@@ -1,24 +1,21 @@
+import json
+
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.utils.translation import get_language
 from django.utils.translation import gettext_lazy as _
-
+from django.views.decorators.cache import never_cache
+from django_athm import views as athm
 from django_athm.models import Payment, WebhookEvent
 
 
 def tip_page(request):
-    """Django ATHM tip showcase page."""
-    # Handle status query params for toast messages
     status = request.GET.get("status")
     if status == "cancelled":
         messages.warning(request, _("Payment was cancelled."))
     elif status == "expired":
         messages.error(request, _("Payment session expired. Please try again."))
-
-    # Get current language for ATH Móvil button
-    current_lang = get_language()
-    athm_lang = "es" if current_lang == "es" else "en"
 
     context = {
         "ATHM_CONFIG": {
@@ -28,7 +25,7 @@ def tip_page(request):
             "metadata_1": str(_("Django ATHM Demo")),
             "metadata_2": str(_("Project Support Tip")),
             "theme": "btn",
-            "lang": athm_lang,
+            "lang": get_language(),
             "items": [
                 {
                     "name": str(_("Tip")),
@@ -48,24 +45,23 @@ def tip_page(request):
     return render(request, "tip.html", context)
 
 
+def initiate_tip(request):
+    response = athm.initiate(request)
+    if response.status_code == 200:
+        tip_id = json.loads(response.content)["ecommerce_id"]
+        request.session["tip_ids"] = [*request.session.get("tip_ids", [])[-4:], tip_id]
+    return response
+
+
+@never_cache
 def thank_you(request):
-    """Display transaction details after successful payment."""
-    reference_number = request.GET.get("reference_number")
-    if not reference_number:
-        messages.error(request, _("Missing payment reference."))
-        return render(
-            request, "thank_you.html", {"payment": None, "webhook_events": []}
-        )
-
-    payment = get_object_or_404(Payment, reference_number=reference_number)
-
-    # Get webhook events for this payment
-    webhook_events = WebhookEvent.objects.filter(payment=payment).order_by(
-        "-created_at"
+    payment = get_object_or_404(
+        Payment,
+        pk__in=request.session.get("tip_ids", []),
+        reference_number=request.GET.get("reference_number", ""),
+        status=Payment.Status.COMPLETED,
     )
-
-    context = {
-        "payment": payment,
-        "webhook_events": webhook_events,
-    }
-    return render(request, "thank_you.html", context)
+    received = payment.webhook_events.filter(
+        event_type=WebhookEvent.Type.ECOMMERCE_COMPLETED, processed=True
+    ).exists()
+    return render(request, "thank_you.html", {"payment": payment, "received": received})

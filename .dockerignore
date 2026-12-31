@@ -53,3 +53,6 @@ Thumbs.db
 # Development
 *.md
 README.md
+
+**/node_modules/
+athm_tip/theme/static/css/dist/

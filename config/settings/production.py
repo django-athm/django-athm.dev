@@ -25,8 +25,6 @@ CSRF_COOKIE_SECURE = True
 
 SECURE_HSTS_SECONDS = 60
 
-SECURE_BROWSER_XSS_FILTER = True
-
 SECURE_CONTENT_TYPE_NOSNIFF = True
 
 # sentry
@@ -81,7 +79,7 @@ LOGGING = {
 ADMINS = [("Admin", os.getenv("ADMIN_EMAIL", "admin@localhost"))]
 
 # django-anymail (Amazon SES)
-EMAIL_BACKEND = "anymail.backends.amazon_ses.EmailBackend"
+MAILERS = {"default": {"BACKEND": "anymail.backends.amazon_ses.EmailBackend"}}
 DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "noreply@localhost")
 SERVER_EMAIL = os.getenv("SERVER_EMAIL", "noreply@localhost")
 
