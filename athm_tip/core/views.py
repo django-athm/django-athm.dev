@@ -75,6 +75,9 @@ def thank_you(request):
         {
             "payment": payment,
             "received": received,
+            "local_checkout": request.get_host().partition(":")[0]
+            in {"127.0.0.1", "localhost"},
+            "remaining_charge": payment.total - payment.total_refunded_amount,
             "has_breakdown": payment.fee + payment.net_amount == payment.total,
         },
     )

@@ -28,4 +28,4 @@ dev = [
 ]
 
 [tool.uv.sources]
-django-athm = { url = "https://github.com/django-athm/django-athm/archive/f500611fbcf0a5aca7464a3cf66ee925661294c2.tar.gz" }
+django-athm = { url = "https://github.com/django-athm/django-athm/archive/72d29f3a0191e45b614601145e49e05a0ced1581.tar.gz" }

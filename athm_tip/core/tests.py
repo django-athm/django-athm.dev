@@ -5,6 +5,7 @@ from uuid import uuid4
 import httpx
 from django.core import mail
 from django.test import Client, TransactionTestCase, override_settings
+from django_athm.models import Payment
 
 
 @override_settings(
@@ -73,6 +74,9 @@ class TipReceiptTests(TransactionTestCase):
             local_receipt = self.client.get(url)
             self.assertContains(local_receipt, "2.93")
             self.assertContains(local_receipt, "has not received a verified webhook")
+            self.assertNotContains(local_receipt, "analytics.kuribosoft.com")
+            localhost = self.client.get(url, HTTP_HOST="127.0.0.1:8000")
+            self.assertContains(localhost, "cannot deliver webhooks to localhost")
             self.assertEqual(len(mail.outbox), 0)
             for _ in range(2):
                 response = Client().post(
@@ -82,7 +86,18 @@ class TipReceiptTests(TransactionTestCase):
 
         receipt = self.client.get(url)
         self.assertContains(receipt, "2.93")
+        self.assertContains(receipt, "Django verified the webhook")
         self.assertNotContains(receipt, event["email"])
         self.assertIn("no-store", receipt.headers["Cache-Control"])
         self.assertEqual(Client().get(url).status_code, 404)
         self.assertEqual(len(mail.outbox), 1)
+
+        for refunded, title, balance in [
+            (1, "Partial refund", "$2.00"),
+            (3, "Payment refunded", "$0.00"),
+        ]:
+            Payment.objects.filter(pk=order).update(total_refunded_amount=refunded)
+            receipt = self.client.get(url)
+            self.assertContains(receipt, title)
+            self.assertContains(receipt, balance)
+            self.assertNotContains(receipt, "Net amount")

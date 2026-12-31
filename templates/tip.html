@@ -10,7 +10,7 @@
 {% block content %}
     <!-- Hero Section -->
     <div class="min-h-[85vh] flex items-center relative overflow-hidden">
-        <div class="container mx-auto px-4 sm:px-6 py-20 relative z-10">
+        <div class="container mx-auto px-4 sm:px-6 py-12 sm:py-20 relative z-10">
             <div class="max-w-4xl">
                 <div class="flex items-center gap-2 sm:gap-3 mb-8">
                     <img src="{% static 'images/logo.png' %}" alt="Django ATHM" class="w-12 h-12 sm:w-14 sm:h-14">
@@ -19,16 +19,16 @@
                     {% endblocktrans %}
                 </div>
 
-                <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold mb-6 leading-tight">
+                <h1 class="text-balance text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
                     {% trans "ATH Móvil payments" %}<br>
                     {% trans "for Django" %}
                 </h1>
 
-                <p class="text-lg sm:text-xl md:text-2xl text-base-content/70 mb-4 max-w-2xl">
+                <p class="text-lg sm:text-xl md:text-2xl text-base-content/85 mb-4 max-w-2xl">
                     {% trans "Sync ATH Móvil transactions to your Django database via webhooks. Auto-persistence, admin dashboard, and signals included." %}
                 </p>
 
-                <div class="text-sm text-base-content/50 mb-10">
+                <div class="text-sm text-base-content/80 mb-10">
                     {% blocktrans trimmed %}
                         <p>This is an unofficial, community-maintained package. </p>
                         <p><strong>Not</strong> affiliated with  <a class="text-accent" target="_blank" href="https://evertecinc.com/">Evertec, Inc.</a> or <a class="text-accent" target="_blank" href="https://portal.athmovil.com/">ATH Móvil</a> in any way.<p>
@@ -38,7 +38,7 @@
 
                 <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-12">
                     <a href="https://django-athm.readthedocs.io" target="_blank"
-                       class="btn btn-primary btn-lg w-full sm:w-auto shadow-lg hover:shadow-xl transition-shadow">
+                       class="btn btn-primary btn-lg w-full sm:w-auto">
                         {% trans "Read Documentation" %}
                     </a>
                     <a href="https://github.com/django-athm/django-athm" target="_blank"
@@ -51,15 +51,15 @@
                 <div class="flex flex-col sm:flex-row sm:flex-wrap gap-2 sm:gap-6 md:gap-8 text-sm">
                     <div class="flex items-center gap-1.5 sm:gap-2">
                         <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-success rounded-full"></div>
-                        <span class="text-base-content/60">{% trans "Python 3.11 - 3.15" %}</span>
+                        <span class="text-base-content/80">{% trans "Python 3.11 - 3.15" %}</span>
                     </div>
                     <div class="flex items-center gap-1.5 sm:gap-2">
                         <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-success rounded-full"></div>
-                        <span class="text-base-content/60">{% trans "Django 5.2.20 - 6.1" %}</span>
+                        <span class="text-base-content/80">{% trans "Django 5.2.20 - 6.1" %}</span>
                     </div>
                     <div class="flex items-center gap-1.5 sm:gap-2">
                         <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-success rounded-full"></div>
-                        <span class="text-base-content/60">{% trans "Latest ATH Móvil API" %}</span>
+                        <span class="text-base-content/80">{% trans "Latest ATH Móvil API" %}</span>
                     </div>
                 </div>
             </div>
@@ -76,23 +76,23 @@
                     <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
                         {% trans "Try it yourself" %}
                     </h2>
-                    <p class="text-lg text-base-content/60 max-w-2xl mx-auto">
+                    <p class="text-lg text-base-content/80 max-w-2xl mx-auto">
                         {% trans "The included template tag provides a pre-built payment button for quick integration." %}
                     </p>
                 </div>
 
                 <!-- Main Content: Responsive Card -->
-                <div class="card lg:card-side bg-base-100 shadow-xl">
+                <div class="card card-border border-base-300 lg:card-side bg-base-100 shadow-sm">
                     <!-- Left: Payment Demo -->
-                    <div class="card-body lg:w-2/5">
+                    <div class="card-body gap-4 p-5 text-base sm:p-8 lg:w-2/5">
                         <h3 class="card-title text-2xl">{% trans "Support the Project" %}</h3>
 
                         <!-- Stat for amount -->
                         <div class="stats bg-base-200 my-4">
                             <div class="stat">
                                 <div class="stat-title">{% trans "Tip Amount" %}</div>
-                                <div class="stat-value text-primary">$3.00</div>
-                                <div class="stat-desc">{% trans "Supporting Django ATHM development" %}</div>
+                                <div class="stat-value tabular-nums">${{ ATHM_CONFIG.total|floatformat:2 }}</div>
+                                <div class="stat-desc whitespace-normal text-sm text-base-content/80">{% trans "Supporting Django ATHM development" %}</div>
                             </div>
                         </div>
 
@@ -107,7 +107,7 @@
                             </svg>
                             <div>
                                 <div class="font-bold text-sm">{% trans "Real payment" %}</div>
-                                <div class="text-xs">{% trans "Approving this transaction will charge $3.00 to your account. Thanks for supporting the project!" %}</div>
+                                <div class="text-sm">{% trans "Approving this transaction will charge $3.00 to your account. Thanks for supporting the project!" %}</div>
                             </div>
                         </div>
                         {% else %}
@@ -153,7 +153,7 @@
                     <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
                         {% trans "Everything you need" %}
                     </h2>
-                    <p class="text-lg text-base-content/60 max-w-2xl mx-auto">
+                    <p class="text-lg text-base-content/80 max-w-2xl mx-auto">
                         {% trans "Developed for Django users who want payment integration without the complexity." %}
                     </p>
                 </div>
@@ -178,7 +178,7 @@
                     <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
                         {% trans "Purpose built for Django" %}
                     </h2>
-                    <p class="text-lg text-base-content/60">
+                    <p class="text-lg text-base-content/80">
                         {% trans "Familiar patterns with batteries included." %}
                     </p>
                 </div>
@@ -258,25 +258,25 @@
                     <li class="step step-primary" data-content="1">
                         <div class="text-left lg:text-center py-4">
                             <h3 class="font-bold">{% trans "Install" %}</h3>
-                            <p class="text-sm text-base-content/60">pip install django-athm</p>
+                            <p class="text-sm text-base-content/80">pip install django-athm</p>
                         </div>
                     </li>
                     <li class="step step-primary" data-content="2">
                         <div class="text-left lg:text-center py-4">
                             <h3 class="font-bold">{% trans "Configure" %}</h3>
-                            <p class="text-sm text-base-content/60">{% trans "Add API keys and app to settings" %}</p>
+                            <p class="text-sm text-base-content/80">{% trans "Add API keys and app to settings" %}</p>
                         </div>
                     </li>
                     <li class="step step-primary" data-content="3">
                         <div class="text-left lg:text-center py-4">
                             <h3 class="font-bold">{% trans "Install Webhooks" %}</h3>
-                            <p class="text-sm text-base-content/60">{% trans "Via Admin or manage.py command" %}</p>
+                            <p class="text-sm text-base-content/80">{% trans "Via Admin or manage.py command" %}</p>
                         </div>
                     </li>
                     <li class="step step-primary" data-content="4">
                         <div class="text-left lg:text-center py-4">
                             <h3 class="font-bold">{% trans "Done" %}</h3>
-                            <p class="text-sm text-base-content/60">{% trans "Transactions sync to your DB automatically" %}</p>
+                            <p class="text-sm text-base-content/80">{% trans "Transactions sync to your DB automatically" %}</p>
                         </div>
                     </li>
                 </ul>
@@ -311,7 +311,7 @@
     <!-- Disclaimer -->
     <div class="py-8 bg-base">
         <div class="container mx-auto px-6 text-center space-y-6">
-            <p class="text-sm text-base-content/50 max-w-3xl mx-auto">
+            <p class="text-sm text-base-content/80 max-w-3xl mx-auto">
                 {% blocktrans trimmed %}
                 This project is <strong>not</strong> affiliated with or endorsed by <a class="text-accent" target="_blank" href="https://evertecinc.com/">Evertec, Inc.</a> or <a class="text-accent" target="_blank" href="https://portal.athmovil.com/">ATH Móvil</a> in any way.
                 {% endblocktrans %}

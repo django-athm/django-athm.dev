@@ -107,11 +107,11 @@ msgstr "Referencia"
 
 #: templates/thank_you.html:88
 msgid "Ecommerce ID"
-msgstr "ID de Comercio"
+msgstr "ID de comercio"
 
 #: templates/thank_you.html:93
 msgid "Daily ID"
-msgstr "ID Diario"
+msgstr "ID diario"
 
 #: templates/thank_you.html:98
 msgid "Date"
@@ -472,3 +472,63 @@ msgstr "Ver el código fuente de esta página"
 #~ msgstr ""
 #~ "Registros de clientes enlazados por número de teléfono. Se actualizan con "
 #~ "cada transacción."
+
+msgid "Payment receipt"
+msgstr "Recibo de pago"
+
+msgid "Payment complete"
+msgstr "Pago completado"
+
+msgid "Total paid"
+msgstr "Total pagado"
+
+msgid "Processing fee"
+msgstr "Comisión"
+
+msgid "Net amount"
+msgstr "Importe neto"
+
+msgid "Transaction details"
+msgstr "Detalles de la transacción"
+
+msgid "Webhook and signals"
+msgstr "Webhook y señales"
+
+msgid "Verified"
+msgstr "Verificado"
+
+msgid "Local checkout"
+msgstr "Pago local"
+
+msgid "Awaiting webhook"
+msgstr "En espera del webhook"
+
+msgid "Django verified the webhook with ATH Business and sent the payment_completed signal."
+msgstr "Django verificó el webhook con ATH Business y envió la señal payment_completed."
+
+msgid "ATH Móvil confirmed the payment directly. Evertec cannot deliver webhooks to localhost, so the payment_completed signal has not fired here."
+msgstr "ATH Móvil confirmó el pago directamente. Evertec no puede enviar webhooks a localhost, por lo que Django no ha emitido la señal payment_completed en este servidor."
+
+msgid "ATH Móvil confirmed the payment. This server has not received a verified webhook yet."
+msgstr "ATH Móvil confirmó el pago. Este servidor aún no ha recibido un webhook verificado."
+
+msgid "Back to demo"
+msgstr "Volver a la demo"
+
+msgid "Dark mode"
+msgstr "Modo oscuro"
+
+msgid "Payment refunded"
+msgstr "Pago reembolsado"
+
+msgid "Partial refund"
+msgstr "Reembolso parcial"
+
+msgid "Refunded"
+msgstr "Reembolso"
+
+msgid "Remaining charge"
+msgstr "Cargo restante"
+
+msgid "Original charge"
+msgstr "Cargo original"

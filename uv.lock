@@ -88,7 +88,7 @@ requires-dist = [
     { name = "dj-database-url", specifier = ">=3.0.1" },
     { name = "django", specifier = ">=6.1.4" },
     { name = "django-anymail", specifier = ">=15.3" },
-    { name = "django-athm", url = "https://github.com/django-athm/django-athm/archive/f500611fbcf0a5aca7464a3cf66ee925661294c2.tar.gz" },
+    { name = "django-athm", url = "https://github.com/django-athm/django-athm/archive/72d29f3a0191e45b614601145e49e05a0ced1581.tar.gz" },
     { name = "django-tailwind", specifier = ">=4.6" },
     { name = "gunicorn", specifier = ">=23.0.0" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.3.2" },
@@ -373,12 +373,12 @@ wheels = [
 [[package]]
 name = "django-athm"
 version = "2.0.0rc1"
-source = { url = "https://github.com/django-athm/django-athm/archive/f500611fbcf0a5aca7464a3cf66ee925661294c2.tar.gz" }
+source = { url = "https://github.com/django-athm/django-athm/archive/72d29f3a0191e45b614601145e49e05a0ced1581.tar.gz" }
 dependencies = [
     { name = "athm" },
     { name = "django" },
 ]
-sdist = { hash = "sha256:99a04d222a20546cb79a9a5a7862c840f7dcfcb3fa52620174fb920e50414460" }
+sdist = { hash = "sha256:de5b1c8196d6d5bd8d7feb0ca2532d098301ed6dc3d9fd614ed6dc3a9060de15" }
 
 [package.metadata]
 requires-dist = [
