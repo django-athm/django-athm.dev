@@ -1,19 +1,14 @@
-# Django ATHM Demo
+# django-athm demo
 
-Example Django web app demonstrating [django-athm](https://github.com/django-athm/django-athm) integration for ATH Movil payments. Check it out live: [django-athm.dev](https://django-athm.dev).
-
-For the full package documentation and feature list, see [django-athm](https://github.com/django-athm/django-athm).
+[django-athm.dev](https://django-athm.dev) uses the `athm_button` template tag to accept a $3 tip. See the [package documentation](https://github.com/django-athm/django-athm) for setup and API details.
 
 ## Checkout
 
-The tip page renders the package's `athm_button` tag for a real $3 tip.
-[Evertec](https://github.com/evertec/ATHM-Payment-Button-API) provides no sandbox. A personal ATH Móvil account pays the ATH Business account identified by the merchant tokens. Leave both tokens blank for offline development. The test suite mocks provider requests.
+**Approving the tip charges $3 to your ATH Móvil account.** [Evertec](https://github.com/evertec/ATHM-Payment-Button-API) has no sandbox. Leave both merchant tokens blank to disable checkout. Tests use simulated replies.
 
-The verified completion webhook triggers the admin notification in `athm_tip/core/signals.py`.
-Development prints email to the console. Production sends through Amazon SES.
+Only the browser session that started checkout can open the receipt. Each session keeps its five most recent tip IDs. Receipts omit customer contact details and show any refund and remaining charge.
 
-The demo keeps the five most recent tip IDs in the browser's server-side session.
-Only that session can open its receipts. The receipt shows the fee and net amount once they add up to the verified total. Contact information stays off the page.
+When Django verifies the payment webhook, `athm_tip/core/signals.py` emails the admins. Development prints the email to the console. Production uses Amazon SES.
 
 ## Project Structure
 
@@ -88,9 +83,12 @@ uv run python manage.py tailwind dev
 
 The site pins the source revision of [django-athm 2.0.0rc1](https://github.com/django-athm/django-athm/pull/296). After publication, remove the archive override and refresh the lockfile against PyPI.
 
-To make a real payment, put the receiving account's two tokens in the ignored `.env` file and restart the server. Open the local tip page and enter the payer's number. Check the business name and $3 amount in ATH Móvil before approving. Match the receipt reference and amount with ATH Business. If the result is unclear, check the merchant ledger before submitting anything else.
+1. Put both merchant tokens in the ignored `.env` file and restart the server.
+2. Enter the payer's phone number on the local tip page.
+3. Check the business name and the $3 amount in ATH Móvil before approving.
+4. Match the receipt to the reference and amount in ATH Business. If the result is unclear, check ATH Business before retrying.
 
-Localhost cannot receive public webhooks. Checkout can still show the provider's authorization result. Leave the live webhook registration in place. A local receipt alone does not test webhook delivery or refunds.
+A local receipt confirms the payment. Evertec cannot deliver webhooks to localhost. Keep the live webhook URL in place and check delivery on the public server.
 
 ## Verification
 

@@ -61,7 +61,7 @@
                     <dl class="receipt-details">
                         <dt>{% trans "Reference" %}</dt>
                         <dd class="select-all">{{ payment.reference_number }}</dd>
-                        <dt>{% trans "Ecommerce ID" %}</dt>
+                        <dt>{% trans "Checkout ID" %}</dt>
                         <dd class="select-all">{{ payment.ecommerce_id }}</dd>
                         {% if payment.daily_transaction_id %}
                         <dt>{% trans "Daily ID" %}</dt>
@@ -86,7 +86,7 @@
                         {% if received %}
                         <span class="badge badge-success">{% trans "Verified" %}</span>
                         {% elif local_checkout %}
-                        <span class="badge badge-ghost">{% trans "Local checkout" %}</span>
+                        <span class="badge badge-ghost">{% trans "Local server" %}</span>
                         {% else %}
                         <span class="badge badge-ghost">{% trans "Awaiting webhook" %}</span>
                         {% endif %}
@@ -95,7 +95,7 @@
                         {% if received %}
                         {% trans "Django verified the webhook with ATH Business and sent the payment_completed signal." %}
                         {% elif local_checkout %}
-                        {% trans "ATH Móvil confirmed the payment directly. Evertec cannot deliver webhooks to localhost, so the payment_completed signal has not fired here." %}
+                        {% trans "ATH Móvil confirmed the payment. Evertec cannot deliver webhooks to localhost. Django has not sent the payment_completed signal." %}
                         {% else %}
                         {% trans "ATH Móvil confirmed the payment. This server has not received a verified webhook yet." %}
                         {% endif %}
